@@ -1,0 +1,83 @@
+{
+  "project_name": "county_ecosensitivity",
+  "workspace": "C:/GIS/eco_project",
+  "study_area": "C:/GIS/data/study_area.shp",
+  "target_spatial_reference": "CGCS2000",
+  "inputs": {
+    "dem": "C:/GIS/data/dem.tif",
+    "land_use": "C:/GIS/data/land_use.shp",
+    "vegetation": "C:/GIS/data/vegetation.tif",
+    "water": "C:/GIS/data/water.shp",
+    "roads": "C:/GIS/data/roads.shp"
+  },
+  "classification_method": "natural_breaks",
+  "output_formats": ["tif", "shp", "gdb"],
+  "scheme_name": "default_scheme",
+  "report": {
+    "export_excel": true,
+    "export_word": false
+  },
+  "factors": [
+    {
+      "name": "slope",
+      "source": "dem",
+      "kind": "slope",
+      "weight": 0.15,
+      "reclass_ranges": [[0, 5, 1], [5, 15, 2], [15, 25, 3], [25, 35, 4], [35, 90, 5]]
+    },
+    {
+      "name": "aspect",
+      "source": "dem",
+      "kind": "aspect",
+      "weight": 0.05,
+      "reclass_ranges": [[0, 45, 2], [45, 135, 3], [135, 225, 4], [225, 315, 3], [315, 360, 2]]
+    },
+    {
+      "name": "elevation",
+      "source": "dem",
+      "kind": "elevation",
+      "weight": 0.1,
+      "reclass_ranges": [[0, 200, 1], [200, 500, 2], [500, 800, 3], [800, 1200, 4], [1200, 9999, 5]]
+    },
+    {
+      "name": "vegetation",
+      "source": "vegetation",
+      "kind": "raster",
+      "weight": 0.15,
+      "reclass_ranges": [[0, 0.2, 5], [0.2, 0.4, 4], [0.4, 0.6, 3], [0.6, 0.8, 2], [0.8, 1.0, 1]]
+    },
+    {
+      "name": "land_use",
+      "source": "land_use",
+      "kind": "vector_to_raster",
+      "field": "LULC",
+      "weight": 0.2,
+      "reclass_categories": {
+        "1": 1,
+        "2": 3,
+        "3": 5
+      }
+    },
+    {
+      "name": "distance_to_water",
+      "source": "water",
+      "kind": "distance",
+      "weight": 0.15,
+      "reclass_ranges": [[0, 200, 5], [200, 500, 4], [500, 1000, 3], [1000, 2000, 2], [2000, 99999, 1]]
+    },
+    {
+      "name": "distance_to_road",
+      "source": "roads",
+      "kind": "distance",
+      "weight": 0.1,
+      "reclass_ranges": [[0, 200, 5], [200, 500, 4], [500, 1000, 3], [1000, 2000, 2], [2000, 99999, 1]]
+    },
+    {
+      "name": "road_density",
+      "source": "roads",
+      "kind": "line_density",
+      "weight": 0.1,
+      "reclass_ranges": [[0, 0.1, 1], [0.1, 0.5, 2], [0.5, 1, 3], [1, 2, 4], [2, 999, 5]]
+    }
+  ]
+}

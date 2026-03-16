@@ -1,0 +1,6 @@
+.deps/
+_pdf_images/
+_req_text*.txt
+*.pdf
+__pycache__/
+*.pyc
